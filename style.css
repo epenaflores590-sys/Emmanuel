@@ -1,0 +1,334 @@
+/* Variables CSS para modo claro y oscuro */
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --primary-dark-color: #0056b3; /* Azul más oscuro para hover */
+    --secondary-color: #6c757d; /* Gris secundario */
+    --accent-color: #ffc107; /* Amarillo para detalles o advertencias */
+
+    --bg-light: #f8f9fa; /* Fondo claro general */
+    --text-light: #212529; /* Texto oscuro en fondo claro */
+    --card-bg-light: #ffffff; /* Fondo de tarjeta en modo claro */
+    --border-light: #dee2e6; /* Borde en modo claro */
+
+    /* Modo oscuro por defecto para transiciones suaves */
+    --bg-dark: #212529; /* Fondo oscuro general */
+    --text-dark: #f8f9fa; /* Texto claro en fondo oscuro */
+    --card-bg-dark: #343a40; /* Fondo de tarjeta en modo oscuro */
+    --border-dark: #495057; /* Borde en modo oscuro */
+
+    --navbar-bg-light: rgba(248, 249, 250, 0.95); /* Navbar claro con transparencia */
+    --navbar-bg-dark: rgba(33, 37, 41, 0.95); /* Navbar oscuro con transparencia */
+
+    --gradient-color-1: #ee7752;
+    --gradient-color-2: #e73c7e;
+    --gradient-color-3: #23a6d5;
+    --gradient-color-4: #23d5ab;
+
+    scroll-behavior: smooth; /* Desplazamiento suave para anclas */
+}
+
+/* Base body styles */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-light); /* Texto por defecto claro */
+    background-color: var(--bg-light); /* Fondo por defecto claro */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Modo oscuro general */
+body.dark {
+    color: var(--text-dark); /* Texto claro */
+    background-color: var(--bg-dark); /* Fondo oscuro */
+}
+
+/* ===========================
+   Navbar Styling
+   =========================== */
+.navbar {
+    background-color: var(--navbar-bg-light);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(5px); /* Efecto blur para un look moderno */
+    -webkit-backdrop-filter: blur(5px);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.dark .navbar {
+    background-color: var(--navbar-bg-dark);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+    color: var(--text-light) !important;
+    font-size: 1.7rem;
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease;
+}
+
+body.dark .navbar-brand {
+    color: var(--text-dark) !important;
+}
+
+.navbar-brand .text-primary {
+    color: var(--primary-color) !important;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+body.dark .navbar-nav .nav-link {
+    color: var(--text-dark) !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--primary-color) !important;
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+body.dark .navbar-nav .nav-link:hover,
+body.dark .navbar-nav .nav-link.active {
+    background-color: rgba(0, 123, 255, 0.2);
+}
+
+.navbar-toggler {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.dark .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-toggler-icon {
+    filter: invert(0); /* Icono de hamburguesa por defecto oscuro */
+}
+
+body.dark .navbar-toggler-icon {
+    filter: invert(1); /* Icono de hamburguesa blanco en modo oscuro */
+}
+
+/* Dark Mode Toggle Button */
+#darkModeToggle {
+    border-color: var(--text-light);
+    color: var(--text-light);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark #darkModeToggle {
+    border-color: var(--text-dark);
+    color: var(--text-dark);
+}
+
+#darkModeToggle:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+body.dark #darkModeToggle:hover {
+    background-color: var(--primary-dark-color);
+    border-color: var(--primary-dark-color);
+    color: white;
+}
+
+/* ===========================
+   Hero Section (Homepage)
+   =========================== */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(-45deg, var(--gradient-color-1), var(--gradient-color-2), var(--gradient-color-3), var(--gradient-color-4));
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 56px; /* Ajuste para navbar fixed-top */
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-section .profile-img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border: 6px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    animation: zoomIn 1s ease-out;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.hero-section h1 {
+    font-size: 3.8rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hero-section .lead {
+    font-size: 1.5rem;
+    font-weight: 300;
+    text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations (Animate.css-like) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate__fadeInUp {
+    animation-name: fadeInUp;
+    animation-duration: 1.5s;
+    animation-fill-mode: both;
+}
+.animate__delay-1s { animation-delay: 1s; }
+.animate__delay-2s { animation-delay: 2s; }
+
+
+/* ===========================
+   General Section Styling
+   =========================== */
+section {
+    padding: 80px 0;
+}
+
+h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2 .fas {
+    font-size: 0.9em;
+    vertical-align: middle;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+body.dark h2::after {
+    background-color: var(--primary-color); /* Mantener el color primario para el subrayado */
+}
+
+/* ===========================
+   About Me Section
+   =========================== */
+.skill-card {
+    border-color: var(--border-light) !important;
+    background-color: var(--card-bg-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark .skill-card {
+    background-color: var(--card-bg-dark);
+    border-color: var(--border-dark) !important;
+    color: var(--text-dark);
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .skill-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ===========================
+   Projects Section
+   =========================== */
+.bg-light-gray {
+    background-color: var(--bg-light);
+    transition: background-color 0.3s ease;
+}
+
+body.dark .bg-light-gray {
+    background-color: var(--bg-dark);
+}
+
+.project-card {
+    border: 2px solid var(--border-light);
+    border-radius: 12px !important;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+body.dark .project-card {
+    background-color: var(--card-bg-dark);
+    border-color: var(--border-dark);
+    color: var(--text-dark);
+}
+
+.project-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+body.dark .project-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+}
+
+.project-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    filter: brightness(0.95); /* Suave filtro para que el texto destaque */
+    transition: filter 0.3s ease;
+}
+
+.project-card:hover .card-img-top {
+    filter: brightness(1);
+}
+
+.project-card .card-body {
+    padding: 1.5rem;
+}
+
+.project-card .card-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-card .badge {
+    font-size: 0.85em;
+    padding: 0.5em 0.8em;
+    border-radius: 0.
